@@ -59,4 +59,4 @@ Copy `no_drums.wav` to a V-Drums module SD card or stream via Bluetooth for play
 
 ## Related
 
-Research notes and V-Drums evaluation live in [digital-drumset-research](https://github.com/brandoncharleson/digital-drumset-research) (separate repo).
+Research notes and V-Drums evaluation live in [digital-drumset-research](https://github.com/bcharleson/digital-drumset-research) (separate repo).
