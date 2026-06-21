@@ -1,0 +1,7 @@
+.DS_Store
+.venv/
+output/
+samples/*.mp3
+samples/*.wav
+samples/*.flac
+!samples/.gitkeep
