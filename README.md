@@ -1,19 +1,26 @@
 # drum-separator
 
-Headless CLI to strip drums from songs using [Demucs v4](https://github.com/facebookresearch/demucs) (`htdemucs`). Built for Roland V-Drums play-along workflows and agent-driven batch processing.
+Headless CLI to strip drums from songs using [Demucs v4](https://github.com/facebookresearch/demucs) (`htdemucs`). Produces a drumless backing track and an isolated drum stem — useful for practice, remixing, karaoke, or agent-driven batch processing.
+
+No GUI. No cloud API. Runs locally.
+
+## Requirements
+
+- Python 3.10+
+- **ffmpeg** — `brew install ffmpeg` (macOS) or your system package manager
 
 ## Setup
 
 ```bash
-cd ~/Developer/drum-separator
-python3.12 -m venv .venv
-source .venv/bin/activate
+git clone https://github.com/bcharleson/drum-separator.git
+cd drum-separator
+
+python3 -m venv .venv
+source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-Requires **ffmpeg** (`brew install ffmpeg`).
-
-## Strip drums
+## Usage
 
 ```bash
 source .venv/bin/activate
@@ -21,14 +28,14 @@ source .venv/bin/activate
 # Human-readable output
 python strip_drums.py "/path/to/song.mp3"
 
-# Agent / automation (JSON on stdout)
+# Machine-readable JSON (for scripts and agents)
 python strip_drums.py --json "/path/to/song.mp3"
 ```
 
 **Output:**
 
 ```
-output/htdemucs/<song-name>/no_drums.wav   ← play along
+output/htdemucs/<song-name>/no_drums.wav   ← instrumental / drumless
 output/htdemucs/<song-name>/drums.wav      ← isolated drums
 ```
 
@@ -39,8 +46,16 @@ output/htdemucs/<song-name>/drums.wav      ← isolated drums
 | `-o DIR` | Output directory (default: `output`) |
 | `-n MODEL` | Demucs model (`htdemucs` default; `htdemucs_ft` for higher quality) |
 | `--mp3` | Export MP3 instead of WAV |
-| `--json` | Print structured JSON result |
+| `--json` | Print structured JSON result on stdout |
 | `--quiet` | Hide Demucs progress |
+
+### Batch example
+
+```bash
+for f in ./tracks/*.mp3; do
+  python strip_drums.py --json --quiet "$f"
+done
+```
 
 ### Raw Demucs (alternative)
 
@@ -48,15 +63,21 @@ output/htdemucs/<song-name>/drums.wav      ← isolated drums
 demucs -n htdemucs --two-stems drums -o output "/path/to/song.mp3"
 ```
 
-## Example: shockz-library
+## JSON output
 
-```bash
-python strip_drums.py --json \
-  "$HOME/Music/shockz-library/Dirty Heads - Island Glow.mp3"
+```json
+{
+  "success": true,
+  "input": "/path/to/song.mp3",
+  "model": "htdemucs",
+  "duration_seconds": 42.5,
+  "outputs": {
+    "no_drums": "/path/to/output/htdemucs/song/no_drums.wav",
+    "drums": "/path/to/output/htdemucs/song/drums.wav"
+  }
+}
 ```
 
-Copy `no_drums.wav` to a V-Drums module SD card or stream via Bluetooth for play-along practice.
+## License
 
-## Related
-
-Research notes and V-Drums evaluation live in [digital-drumset-research](https://github.com/bcharleson/digital-drumset-research) (separate repo).
+MIT — see [LICENSE](LICENSE).
