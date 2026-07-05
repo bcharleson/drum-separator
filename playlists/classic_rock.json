@@ -1,0 +1,77 @@
+[
+  {
+    "artist": "Led Zeppelin",
+    "title": "Stairway to Heaven",
+    "query": "Led Zeppelin Stairway to Heaven official audio"
+  },
+  {
+    "artist": "The Eagles",
+    "title": "Hotel California",
+    "query": "Eagles Hotel California official audio"
+  },
+  {
+    "artist": "Lynyrd Skynyrd",
+    "title": "Sweet Home Alabama",
+    "query": "Lynyrd Skynyrd Sweet Home Alabama official audio"
+  },
+  {
+    "artist": "AC/DC",
+    "title": "Back in Black",
+    "query": "AC/DC Back in Black official audio"
+  },
+  {
+    "artist": "Fleetwood Mac",
+    "title": "Dreams",
+    "query": "Fleetwood Mac Dreams official audio"
+  },
+  {
+    "artist": "Pink Floyd",
+    "title": "Comfortably Numb",
+    "query": "Pink Floyd Comfortably Numb official audio"
+  },
+  {
+    "artist": "The Rolling Stones",
+    "title": "Paint It Black",
+    "query": "Rolling Stones Paint It Black official audio"
+  },
+  {
+    "artist": "Deep Purple",
+    "title": "Smoke on the Water",
+    "query": "Deep Purple Smoke on the Water official audio"
+  },
+  {
+    "artist": "Boston",
+    "title": "More Than a Feeling",
+    "query": "Boston More Than a Feeling official audio"
+  },
+  {
+    "artist": "Journey",
+    "title": "Don't Stop Believin'",
+    "query": "Journey Don't Stop Believin official audio"
+  },
+  {
+    "artist": "Queen",
+    "title": "Bohemian Rhapsody",
+    "query": "Queen Bohemian Rhapsody official audio"
+  },
+  {
+    "artist": "Guns N' Roses",
+    "title": "Sweet Child O' Mine",
+    "query": "Guns N Roses Sweet Child O Mine official audio"
+  },
+  {
+    "artist": "Tom Petty",
+    "title": "Free Fallin'",
+    "query": "Tom Petty Free Fallin official audio"
+  },
+  {
+    "artist": "The Who",
+    "title": "Baba O'Riley",
+    "query": "The Who Baba ORiley official audio"
+  },
+  {
+    "artist": "Creedence Clearwater Revival",
+    "title": "Fortunate Son",
+    "query": "CCR Fortunate Son official audio"
+  }
+]
