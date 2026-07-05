@@ -57,6 +57,31 @@ for f in ./tracks/*.mp3; do
 done
 ```
 
+### YouTube + classic rock playlist
+
+Download audio from YouTube and strip drums in one step:
+
+```bash
+# Download one track by search query
+python fetch_youtube.py "ytsearch1:Led Zeppelin Stairway to Heaven official audio"
+
+# Download every entry in a playlist JSON file
+python fetch_youtube.py --playlist playlists/classic_rock.json
+
+# Fetch + separate drums for the full classic rock playlist
+python process_playlist.py playlists/classic_rock.json --json --skip-existing
+```
+
+**YouTube auth:** Datacenter/cloud IPs are often blocked by YouTube. On your machine, export cookies from a logged-in YouTube session (e.g. with the “Get cookies.txt LOCALLY” browser extension) and either:
+
+- place `cookies.txt` in the project root, or
+- pass `--cookies /path/to/cookies.txt`, or
+- use `--cookies-from-browser chrome` (or `firefox`, `safari`).
+
+Playlist entries use `"query"` (YouTube search) or `"url"` (direct link). Downloads land in `samples/`; stems in `output/htdemucs/<track-name>/`.
+
+The bundled `playlists/classic_rock.json` includes 15 tracks (Led Zeppelin, Eagles, AC/DC, Queen, Journey, and more).
+
 ### Raw Demucs (alternative)
 
 ```bash
